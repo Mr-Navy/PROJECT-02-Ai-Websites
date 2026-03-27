@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FundFlow | Documentation</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        .fade-in-up { animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; transform: translateY(15px); }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #d1d5db; }
+    </style>
+</head>
+<body class="bg-[#fcfcfc] text-black overflow-hidden h-screen w-screen">
+
+    <div class="flex h-screen w-full selection:bg-black selection:text-white">
+        <!-- Sidebar dynamically injected here -->
+        <div id="sidebar-container" class="w-72 flex-shrink-0 z-30 h-screen shadow-[1px_0_10px_rgba(0,0,0,0.02)]"></div>
+
+        <!-- Main Content Area -->
+        <div class="flex flex-col flex-1 h-screen overflow-hidden relative bg-[#fafafa]">
+            
+            <div class="absolute top-[-20%] right-[-10%] w-[50%] h-[50%] bg-purple-100 rounded-full blur-[120px] opacity-20 pointer-events-none"></div>
+
+            <!-- Header dynamically injected here -->
+            <div id="header-container" class="relative z-20"></div>
+
+            <!-- Page Content -->
+            <main class="flex-1 relative z-10 overflow-y-auto focus:outline-none p-6 md:p-10 w-full h-full">
+                <div class="max-w-4xl mx-auto pb-20">
+                    
+                    <div class="flex items-center justify-between mb-8 fade-in-up">
+                        <div>
+                            <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-gray-900 leading-tight">Help & Documentation</h1>
+                            <p class="text-gray-500 mt-1 font-medium">Learn how to make the most of FundFlow.</p>
+                        </div>
+                    </div>
+
+                    <!-- Intro Section -->
+                    <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-[0_8px_30px_rgb(0,0,0,0.03)] mb-8 fade-in-up delay-100">
+                        <h2 class="text-xl font-bold text-gray-900 mb-4">Getting Started</h2>
+                        <p class="text-gray-600 mb-6 font-medium leading-relaxed">
+                            Welcome to FundFlow, your modern personal finance manager. Here are the first steps you should take to gain complete control over your money:
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
+                                <h3 class="font-bold text-gray-900 mb-2">1. Add your Accounts</h3>
+                                <p class="text-sm text-gray-500">Go to the Accounts section and add your Bank Accounts, Credit Cards, and Cash Wallets to track your total balance.</p>
+                            </div>
+                            <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
+                                <h3 class="font-bold text-gray-900 mb-2">2. Track Transactions</h3>
+                                <p class="text-sm text-gray-500">Log your daily income and expenses. The Dashboard will automatically summarize your cash flow.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Section -->
+                    <h2 class="text-xl font-bold text-gray-900 mb-6 mt-12 fade-in-up delay-200">Frequently Asked Questions</h2>
+                    <div class="space-y-4 fade-in-up delay-200">
+                        
+                        <div class="bg-white rounded-xl p-6 border border-gray-100 shadow-sm">
+                            <h3 class="font-bold text-gray-900 mb-2">How do I change currency to LKR?</h3>
+                            <p class="text-sm text-gray-600 font-medium leading-relaxed">FundFlow is fully configured for Sri Lankan Rupees (LKR). You do not need to perform any configuration. Just input your values, and it will be recorded and displayed formatted as LKR automatically across dashboards, transactions, and bills.</p>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-6 border border-gray-100 shadow-sm">
+                            <h3 class="font-bold text-gray-900 mb-2">Can I edit a saving goal after creating it?</h3>
+                            <p class="text-sm text-gray-600 font-medium leading-relaxed">Currently, you can easily add funds to an existing saving goal by clicking the "Add Funds" button right under the goal progress bar. We'll be rolling out full edit support to Goals and Budgets soon!</p>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl p-6 border border-gray-100 shadow-sm">
+                            <h3 class="font-bold text-gray-900 mb-2">Does the Search Bar search everything?</h3>
+                            <p class="text-sm text-gray-600 font-medium leading-relaxed">Yes! The search bar dynamically looks through your Transactions, Goals, Bills, and even offers quick links to specific pages across the app. Just start typing anywhere.</p>
+                        </div>
+
+                    </div>
+                    
+                    <div class="mt-16 text-center pb-8 fade-in-up delay-200">
+                        <p class="text-sm text-gray-400 font-medium">Still have questions? Reach out to support.</p>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="assets/js/supabaseClient.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/components.js"></script>
+</body>
+</html>

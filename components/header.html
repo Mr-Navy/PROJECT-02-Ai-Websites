@@ -1,0 +1,41 @@
+<!-- Modern Minimal Header Template -->
+<header class="bg-white/80 backdrop-blur-xl border-b border-gray-100 flex-shrink-0 z-20 w-full h-[72px] flex items-center px-6 transition-all duration-300 shadow-[0_4px_30px_rgba(0,0,0,0.03)] justify-between sticky top-0">
+    <div class="flex-1 flex justify-between items-center">
+        <!-- Search -->
+        <div class="flex-1 flex max-w-md w-full">
+            <label for="search_field" class="sr-only">Search</label>
+            <div class="relative w-full group">
+                <div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none transition-colors duration-300 group-focus-within:text-black text-gray-400">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </div>
+                <input id="search_field" class="block w-full h-[42px] pl-11 pr-4 bg-gray-50/50 border border-transparent rounded-full text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:bg-white focus:border-gray-200 focus:ring-4 focus:ring-gray-100 transition-all duration-300" placeholder="Search transactions, categories..." type="search" name="search">
+            </div>
+        </div>
+    </div>
+
+    <!-- Actions & Profile -->
+    <div class="ml-6 flex items-center space-x-5">
+        
+        <!-- Notifications -->
+        <button class="relative p-2 rounded-full text-gray-400 hover:text-black hover:bg-gray-100 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-black">
+            <span class="absolute top-2 right-2.5 block h-2 w-2 rounded-full bg-red-500 ring-2 ring-white"></span>
+            <span class="sr-only">View notifications</span>
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+            </svg>
+        </button>
+
+        <!-- Profile Dropdown (Hover) -->
+        <div class="relative group cursor-pointer pl-2 border-l border-gray-200 flex items-center space-x-3">
+            <div class="hidden md:flex flex-col items-end mr-1">
+                <span class="text-sm font-semibold text-gray-900 leading-tight" id="header-user-name">Loading...</span>
+                <span class="text-xs text-gray-500 font-medium" id="header-user-role">...</span>
+            </div>
+            <button class="flex items-center justify-center text-sm rounded-full overflow-hidden focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black ring-1 ring-gray-200 transition-transform duration-300 hover:scale-105" id="user-menu" aria-haspopup="true">
+                <img class="h-9 w-9 object-cover" src="https://ui-avatars.com/api/?name=User&background=111&color=fff" alt="User avatar" id="header-avatar">
+            </button>
+        </div>
+    </div>
+</header>

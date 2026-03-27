@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FundFlow | Dashboard</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        .fade-in-up { animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; transform: translateY(20px); }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+        /* Hide scrollbar for cleaner look but still allow scrolling */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #d1d5db; }
+    </style>
+</head>
+<body class="bg-[#fcfcfc] text-black overflow-hidden h-screen w-screen">
+
+    <div class="flex h-screen w-full selection:bg-black selection:text-white">
+        <!-- Sidebar dynamically injected here -->
+        <!-- Fixed width to ensure it doesn't shrink, h-screen to fit window -->
+        <div id="sidebar-container" class="w-72 flex-shrink-0 z-30 h-screen shadow-[1px_0_10px_rgba(0,0,0,0.02)]"></div>
+
+        <!-- Main Content Area -->
+        <div class="flex flex-col flex-1 h-screen overflow-hidden relative bg-[#fafafa]">
+            
+            <!-- Beautiful background gradient blur -->
+            <div class="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-gray-200 rounded-full blur-[120px] opacity-40 pointer-events-none"></div>
+
+            <!-- Header dynamically injected here -->
+            <div id="header-container" class="relative z-20"></div>
+
+            <!-- Page Content -->
+            <main class="flex-1 relative z-10 overflow-y-auto focus:outline-none p-6 md:p-10 w-full h-full">
+                <div class="max-w-6xl mx-auto pb-20">
+                    
+                    <div class="flex items-center justify-between mb-10 fade-in-up">
+                        <div>
+                            <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-gray-900 leading-tight">Overview</h1>
+                            <p class="text-gray-500 mt-1 font-medium">Welcome back, let's look at your finances.</p>
+                        </div>
+                        <a href="transactions.html" class="flex items-center px-4 py-2.5 bg-black text-white text-sm font-semibold rounded-xl hover:bg-gray-800 transition-all shadow-[0_4px_14px_0_rgba(0,0,0,0.2)] hover:shadow-[0_6px_20px_rgba(0,0,0,0.23)] hover:-translate-y-0.5 duration-300">
+                            <svg class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                            </svg>
+                            Add Transaction
+                        </a>
+                    </div>
+                    
+                    <!-- Top metrics -->
+                    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 mb-12 fade-in-up delay-100">
+                        <!-- Total Balance Card -->
+                        <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all duration-300 relative overflow-hidden group">
+                            <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                                <svg class="h-20 w-20 transform rotate-12" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                            </div>
+                            <div class="flex items-center justify-between mb-4 relative z-10">
+                                <h3 class="text-sm font-bold text-gray-500 uppercase tracking-wider">Total Balance</h3>
+                                <div class="bg-black text-white p-2 rounded-xl shadow-lg">
+                                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="text-4xl font-black text-gray-900 tracking-tight relative z-10" id="dash-total-balance">LKR 0.00</div>
+                            <div class="mt-4 flex items-center text-sm font-medium text-green-600 relative z-10">
+                                <svg class="w-4 h-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                                </svg>
+                                0% from last month
+                            </div>
+                        </div>
+
+                        <!-- Monthly Income -->
+                        <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all duration-300">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-sm font-bold text-gray-500 uppercase tracking-wider">Monthly Income</h3>
+                                <div class="bg-gray-50 text-gray-900 border border-gray-100 p-2 rounded-xl">
+                                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="text-3xl font-bold text-gray-900 tracking-tight" id="dash-monthly-income">LKR 0.00</div>
+                            <div class="mt-4 w-full bg-gray-100 rounded-full h-1.5 mb-1 text-xs">
+                                <div class="bg-black h-1.5 rounded-full" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Monthly Expenses -->
+                        <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all duration-300">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-sm font-bold text-gray-500 uppercase tracking-wider">Monthly Expenses</h3>
+                                <div class="bg-gray-50 text-gray-900 border border-gray-100 p-2 rounded-xl">
+                                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="text-3xl font-bold text-gray-900 tracking-tight" id="dash-monthly-expense">LKR 0.00</div>
+                            <div class="mt-4 w-full bg-gray-100 rounded-full h-1.5 mb-1 text-xs">
+                                <div class="bg-gray-300 h-1.5 rounded-full" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Transactions & Dashboard specific content -->
+                    <div class="bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] rounded-2xl border border-gray-100 fade-in-up delay-200 overflow-hidden">
+                        <div class="px-6 py-5 flex justify-between items-center border-b border-gray-50 bg-white">
+                            <h3 class="text-lg font-bold text-gray-900">Recent Transactions</h3>
+                            <a href="transactions.html" class="text-sm font-semibold text-gray-400 hover:text-black transition-colors">View all</a>
+                        </div>
+                        
+                        <!-- Main Container -->
+                        <div id="dash-recent-transactions">
+                            <!-- Skeleton Loader -->
+                            <div class="p-16 flex flex-col items-center justify-center text-center">
+                                <div class="spinner !border-gray-200 !border-t-black mb-4"></div>
+                                <p class="text-sm text-gray-500 max-w-sm mx-auto">Loading transactions...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/supabaseClient.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/components.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+</body>
+</html>
